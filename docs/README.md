@@ -46,6 +46,28 @@ See [`TESTPLAN.md`](./TESTPLAN.md) for behavior-focused test cases and
 stakeholder questions about student-specific accounts, persistence, and input
 validation.
 
+## Node.js application
+
+The equivalent menu application is in [`src/accounting/`](../src/accounting/).
+It requires Node.js 18 or later and uses only built-in modules; no external
+packages are required.
+
+```sh
+cd src/accounting
+npm install
+npm start
+```
+
+Run `npm test` from the same directory, or launch **Launch Node.js accounting
+app** from VS Code's Run and Debug view.
+
+The Node.js version keeps one in-memory balance and performs arithmetic in
+integer cents. It accepts nonnegative amounts with up to six integer digits
+and two decimal places, including zero. Invalid amounts are reported and
+requested again. Unlike the COBOL runtime's input truncation and unchecked
+overflow, it accepts full-precision values such as `998999.99` and rejects
+credits that would exceed `999999.99`, leaving the balance unchanged.
+
 ## Application data flow
 
 ```mermaid
